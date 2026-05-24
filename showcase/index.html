@@ -14,22 +14,48 @@
       padding: 2rem 1rem;
     }
 
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
+    .container { max-width: 800px; margin: 0 auto; }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 2rem;
     }
 
-    h1 {
+    .header-left h1 {
       font-size: 1.4rem;
       font-weight: 600;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.25rem;
       color: #111;
     }
 
-    .subtitle {
-      font-size: 0.85rem;
+    .subtitle { font-size: 0.85rem; color: #666; }
+
+    /* Language toggle */
+    .lang-toggle {
+      display: flex;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      overflow: hidden;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .lang-btn {
+      padding: 0.3rem 0.75rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: none;
+      background: #fff;
       color: #666;
-      margin-bottom: 2rem;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .lang-btn.active {
+      background: #111;
+      color: #fff;
     }
 
     /* Gallery */
@@ -49,45 +75,16 @@
       background: #fff;
     }
 
-    .card:hover {
-      border-color: #aaa;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-    }
+    .card:hover { border-color: #aaa; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .card.active { border-color: #333; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
 
-    .card.active {
-      border-color: #333;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-    }
-
-    .card-ticker {
-      font-size: 1.2rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-      margin-bottom: 0.2rem;
-    }
-
-    .card-date {
-      font-size: 0.75rem;
-      color: #888;
-      margin-bottom: 0.6rem;
-    }
-
-    .card-preview {
-      font-size: 0.82rem;
-      color: #444;
-      line-height: 1.5;
-    }
+    .card-ticker { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.02em; margin-bottom: 0.2rem; }
+    .card-date { font-size: 0.75rem; color: #888; margin-bottom: 0.6rem; }
+    .card-preview { font-size: 0.82rem; color: #444; line-height: 1.5; }
 
     /* Brief view */
-    .brief-wrapper {
-      border-top: 2px solid #111;
-      padding-top: 1.5rem;
-      display: none;
-    }
-
-    .brief-wrapper.visible {
-      display: block;
-    }
+    .brief-wrapper { border-top: 2px solid #111; padding-top: 1.5rem; display: none; }
+    .brief-wrapper.visible { display: block; }
 
     .brief-close {
       display: inline-block;
@@ -98,91 +95,61 @@
       text-decoration: underline;
       text-underline-offset: 2px;
     }
-
     .brief-close:hover { color: #111; }
 
     /* Rendered markdown */
-    .brief-body h1 {
-      font-size: 1.35rem;
-      font-weight: 700;
-      margin-bottom: 0.25rem;
-      border-bottom: none;
-    }
-
-    .brief-body h2 {
-      font-size: 1.05rem;
-      font-weight: 600;
-      margin-top: 1.8rem;
-      margin-bottom: 0.6rem;
-      color: #111;
-    }
-
-    .brief-body h3 {
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-top: 1rem;
-      margin-bottom: 0.4rem;
-      color: #333;
-    }
-
-    .brief-body p {
-      font-size: 0.9rem;
-      line-height: 1.65;
-      margin-bottom: 0.7rem;
-      color: #222;
-    }
-
-    .brief-body ul {
-      padding-left: 1.3rem;
-      margin-bottom: 0.8rem;
-    }
-
-    .brief-body li {
-      font-size: 0.88rem;
-      line-height: 1.6;
-      margin-bottom: 0.35rem;
-      color: #222;
-    }
-
-    .brief-body strong {
-      font-weight: 600;
-      color: #111;
-    }
-
-    .brief-body em {
-      font-style: italic;
-      color: #555;
-    }
-
-    .brief-body hr {
-      border: none;
-      border-top: 1px solid #e8e8e8;
-      margin: 1.2rem 0;
-    }
+    .brief-body h1 { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .brief-body h2 { font-size: 1.05rem; font-weight: 600; margin-top: 1.8rem; margin-bottom: 0.6rem; color: #111; }
+    .brief-body h3 { font-size: 0.95rem; font-weight: 600; margin-top: 1rem; margin-bottom: 0.4rem; color: #333; }
+    .brief-body p { font-size: 0.9rem; line-height: 1.65; margin-bottom: 0.7rem; color: #222; }
+    .brief-body ul { padding-left: 1.3rem; margin-bottom: 0.8rem; }
+    .brief-body li { font-size: 0.88rem; line-height: 1.6; margin-bottom: 0.35rem; color: #222; }
+    .brief-body strong { font-weight: 600; color: #111; }
+    .brief-body em { font-style: italic; color: #555; }
+    .brief-body hr { border: none; border-top: 1px solid #e8e8e8; margin: 1.2rem 0; }
   </style>
 </head>
 <body>
 <div class="container">
-  <h1>Stock Briefs</h1>
-  <p class="subtitle">คลิก card เพื่อดู brief เต็ม</p>
+  <div class="header">
+    <div class="header-left">
+      <h1>Stock Briefs</h1>
+      <p class="subtitle" id="subtitle"></p>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" id="btn-th" onclick="setLang('th')">TH</button>
+      <button class="lang-btn" id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
 
   <div class="gallery" id="gallery"></div>
 
   <div class="brief-wrapper" id="briefWrapper">
-    <span class="brief-close" id="briefClose">← กลับ gallery</span>
+    <span class="brief-close" id="briefClose"></span>
     <div class="brief-body" id="briefBody"></div>
   </div>
 </div>
 
 <script>
+  // ─── Translations ──────────────────────────────────────────────────────────
+
+  const ui = {
+    th: { subtitle: 'คลิก card เพื่อดู brief เต็ม', close: '← กลับ gallery' },
+    en: { subtitle: 'Click a card to read the full brief', close: '← Back to gallery' }
+  };
+
   // ─── Brief data ────────────────────────────────────────────────────────────
 
   const briefs = [
     {
       ticker: 'AAPL',
       date: '2026-05-24',
-      preview: 'Apple ออกแบบและขายสมาร์ทโฟน (iPhone), คอมพิวเตอร์ (Mac), แท็บเล็ต (iPad), อุปกรณ์สวมใส่ และขายบริการต่างๆ ผ่านระบบนิเวศของตัวเอง Services คิดเป็นประมาณ 26% ของยอดขายรวมและยังโตสองหลักต่อปี',
-      md: `# AAPL — Apple Inc.
+      preview: {
+        th: 'Apple ออกแบบและขายสมาร์ทโฟน (iPhone), คอมพิวเตอร์ (Mac), แท็บเล็ต (iPad), อุปกรณ์สวมใส่ และขายบริการต่างๆ ผ่านระบบนิเวศของตัวเอง Services คิดเป็นประมาณ 26% ของยอดขายรวมและยังโตสองหลักต่อปี',
+        en: 'Apple designs and sells iPhones, Macs, iPads, wearables, and services through its own ecosystem. Services represents roughly 26% of total revenue and continues to grow in double digits annually.'
+      },
+      md: {
+        th: `# AAPL — Apple Inc.
 _Brief date: 2026-05-24_
 
 ---
@@ -199,7 +166,7 @@ Apple ออกแบบและขายสมาร์ทโฟน (iPhone), 
 - **Margin ขยายสามปีติด:** Total gross margin 46.9% (FY2025) → 46.2% (FY2024) → 44.1% (FY2023) ขับเคลื่อนด้วย Services gross margin ที่ 75.4% ส่วน Products gross margin ลงเล็กน้อยเพราะ mix shift และต้นทุน tariff (source: 10-k-fy2025.md)
 - **Balance sheet แข็ง แต่ obligation ใหญ่:** Cash + marketable securities $132.4B แต่มี manufacturing purchase obligations $56.2B (เกือบทั้งหมดครบใน 12 เดือน) และ debt $91.3B — เป็น commitment เชิง supply chain ไม่ใช่สัญญาณวิกฤต (source: 10-k-fy2025.md)
 - **Capital return เชิงรุก:** ปี FY2025 บริษัท buyback $89.3B + จ่าย dividend $15.4B รวม ~$104.7B คืนให้ผู้ถือหุ้นในปีเดียว R&D เพิ่ม +10% YoY ถึง $34.6B (source: 10-k-fy2025.md)
-- **ความเสี่ยงโครงสร้างที่ 10-K ระบุเอง:** (1) Greater China หด -4% ใน FY2025 เป็น segment เดียวที่ติดลบ (2) Tariff บน imports จากจีน/อินเดีย/ไต้หวัน ฯลฯ กดดัน Products margin แล้วและยังไม่แน่นอน (3) ข้อตกลง Google search licensing ถูกศาลสั่งมาตรการในเดือน ก.ย. 2025 — ขนาดความเสี่ยงต่อรายได้ยังไม่ถูก quantify (source: 10-k-fy2025.md)
+- **ความเสี่ยงโครงสร้างที่ 10-K ระบุเอง:** (1) Greater China หด -4% ใน FY2025 เป็น segment เดียวที่ติดลบ (2) Tariff บน imports จากจีน/อินเดีย/ไต้หวัน กดดัน Products margin (3) ข้อตกลง Google search licensing ถูกศาลสั่งมาตรการ ก.ย. 2025 — ขนาดความเสี่ยงยังไม่ถูก quantify (source: 10-k-fy2025.md)
 
 ---
 
@@ -210,7 +177,7 @@ _Source: sources/AAPL/q2-2026-call.md (Q2 FY2026, quarter ended March 2026)_
 - **Record quarter:** Revenue $111.2B (+17% YoY), EPS $2.10 diluted (+22% YoY), gross margin 49.3% — สูงกว่า guidance เดิม (source: q2-2026-call.md)
 - **iPhone แข็งผิดปกติ:** $57.0B (+22% YoY) — March record ขับเคลื่อนด้วย iPhone 17 family; Management อ้าง IDC ว่า market share เพิ่ม (source: q2-2026-call.md)
 - **Services ทำ all-time record:** $31.0B (+16% YoY), gross margin 76.7% — ยืนยัน mix shift thesis (source: q2-2026-call.md)
-- **Guidance Q3 FY2026:** Revenue growth +14% ถึง +17% YoY; gross margin 47.5–48.5%; แต่ management เตือนว่า memory costs จะ "significantly higher" ใน June และจะ "มี increasing impact" ต่อไป — ไม่ให้ guidance margin เกิน June (source: q2-2026-call.md)
+- **Guidance Q3 FY2026:** Revenue growth +14% ถึง +17% YoY; gross margin 47.5–48.5%; management เตือนว่า memory costs จะ "significantly higher" ใน June — ไม่ให้ guidance margin เกิน June (source: q2-2026-call.md)
 - **CEO transition:** Tim Cook ลงจาก CEO วันที่ 1 ก.ย. 2026, John Ternus (หัวหน้า hardware) ขึ้นเป็น CEO, Cook เป็น Executive Chairman; บริษัทยกเลิก net cash neutral target อย่างเป็นทางการ (source: q2-2026-call.md)
 
 ---
@@ -223,33 +190,100 @@ _Source: sources/AAPL/q2-2026-call.md (Q2 FY2026, quarter ended March 2026)_
 - AI/Apple Intelligence ทำให้ Switching Costs ของ ecosystem ลึกขึ้นอีก — on-device, private, ฝังใน hardware cycle แทนที่จะเป็น cloud service ที่ย้ายได้ง่าย
 
 **Bear**
-- Memory cost headwind ไม่ใช่แค่ 1 quarter — management บอกจะมี "increasing impact" ตลอดปี แต่ปฏิเสธให้ guidance margin เกิน June ซึ่งเป็น signal ที่น่าเป็นห่วง
-- Greater China ฟื้นใน Q2 FY2026 แต่ยังไม่มีหลักฐานว่าเป็นการฟื้นโครงสร้าง — ใน FY2025 ทั้งปี China ยังหด -4%; การกลับมา +28% ในไตรมาสเดียวอาจเป็น iPhone 17 pent-up demand ไม่ใช่ trend
-- Google search deal ถูกศาลสั่งมาตรการแล้ว — revenue จาก licensing นี้ไม่ถูก disclosed แยก แต่ถ้าหายไปจะกระทบ Services growth โดยตรง และ 10-K ระบุว่า "อาจ materially adverse"
+- Memory cost headwind ไม่ใช่แค่ 1 quarter — management บอกจะมี "increasing impact" ตลอดปี แต่ปฏิเสธให้ guidance margin เกิน June
+- Greater China ฟื้นใน Q2 FY2026 แต่ยังไม่มีหลักฐานว่าเป็นการฟื้นโครงสร้าง — การกลับมา +28% ในไตรมาสเดียวอาจเป็น iPhone 17 pent-up demand ไม่ใช่ trend
+- Google search deal ถูกศาลสั่งมาตรการแล้ว — ถ้าหายไปจะกระทบ Services growth โดยตรง และ 10-K ระบุว่า "อาจ materially adverse"
 
 ---
 
 ## 5. Kill conditions
 
-- **Services gross margin ลดลง 2 ไตรมาสติดกัน** — ถ้า mix shift thesis ทำงานอยู่ margin ควรขยาย ถ้าเริ่มหดแสดงว่ามีบางอย่างผิดใน Services engine (ต้นทุนสูงขึ้น, pricing power หาย, หรือ Google deal พัง)
-- **Greater China กลับมาหดอีกหลังจาก Q2 FY2026 recovery** — ถ้า Q3 หรือ Q4 China ติดลบใหม่ แสดงว่าที่ฟื้นเป็นแค่ cycle ไม่ใช่ structural และ 1.4 พันล้านคนที่ควรเป็น addressable market อาจ no longer ใช่
-- **Ternus ทำ large acquisition ภายใน 1 ปีแรก** — Apple ภายใต้ Cook แทบไม่ซื้อบริษัทใหญ่ ถ้า CEO คนใหม่เปลี่ยน capital allocation อย่างชัดเจนโดยไม่มีเหตุผลที่ชัด thesis เรื่อง discipline ต้องทบทวน
+- **Services gross margin ลดลง 2 ไตรมาสติดกัน** — ถ้า mix shift thesis ทำงานอยู่ margin ควรขยาย ถ้าเริ่มหดแสดงว่ามีบางอย่างผิดใน Services engine
+- **Greater China กลับมาหดอีกหลังจาก Q2 FY2026 recovery** — ถ้า Q3 หรือ Q4 China ติดลบใหม่ แสดงว่าที่ฟื้นเป็นแค่ cycle ไม่ใช่ structural
+- **Ternus ทำ large acquisition ภายใน 1 ปีแรก** — Apple ภายใต้ Cook แทบไม่ซื้อบริษัทใหญ่ ถ้า CEO คนใหม่เปลี่ยน capital allocation อย่างชัดเจน thesis เรื่อง discipline ต้องทบทวน
 
 ---
 
 ## 6. What to ask before owning it
 
 1. **Google deal**: รายได้จาก Google search licensing คิดเป็นกี่ % ของ Services revenue? ถ้าหายไปทั้งก้อน Services growth rate จะเป็นเท่าไหร่?
-2. **Memory cost**: นี่คือ cycle ปกติ (chip shortage / pricing cycle) หรือ structural เพราะ Apple ต้องการ memory มากขึ้นถาวรเพื่อ AI features?
-3. **China recovery**: Q2 FY2026 ที่ China +28% — มาจาก pent-up demand ของ iPhone 17 หรือเป็นสัญญาณว่า Apple brand ฟื้นในจีนจริง? ลองดูตัวเลข Q3
+2. **Memory cost**: นี่คือ cycle ปกติหรือ structural เพราะ Apple ต้องการ memory มากขึ้นถาวรเพื่อ AI features?
+3. **China recovery**: Q2 FY2026 ที่ China +28% — มาจาก pent-up demand ของ iPhone 17 หรือ Apple brand ฟื้นในจีนจริง?
 4. **CEO transition**: John Ternus มีประวัติตัดสินใจเรื่องทุนอย่างไร? มี public statement เรื่อง capital allocation หรือ M&A philosophy บ้างไหม?
-5. **Services concentration**: Services revenue ที่ 26% ของรายได้รวม — กระจายอยู่ใน App Store, AppleCare, iCloud, Advertising, Licensing หรือกระจุกอยู่ไม่กี่ line? ถ้า App Store โดน regulatory บีบหนักขึ้น (DMA / DOJ) จะกระทบ margin ระดับไหน?`
+5. **Services concentration**: Services ที่ 26% ของรายได้ — กระจายอยู่ใน App Store, AppleCare, iCloud, Advertising, Licensing หรือกระจุกอยู่ไม่กี่ line? ถ้า App Store โดน regulatory บีบหนักขึ้น (DMA / DOJ) จะกระทบ margin ระดับไหน?`,
+        en: `# AAPL — Apple Inc.
+_Brief date: 2026-05-24_
+
+---
+
+## 1. Company snapshot
+
+Apple designs and sells smartphones (iPhone), computers (Mac), tablets (iPad), wearables, and services through its own ecosystem. Customers range from individual consumers to large enterprises across 5 global regions. iPhone still generates the largest share of revenue at roughly half of total sales, but Services is growing fastest and carries materially higher gross margins than hardware. Services now represents approximately 26% of total revenue and continues to grow in double digits annually.
+
+---
+
+## 2. Fundamentals signal
+
+- **Revenue accelerating:** FY2025 total $416.2B (+6% YoY) vs. +2% the prior year, driven by Services (+14%), Mac (+12%), iPhone (+4%) — Wearables the only segment that declined (-4%) (source: 10-k-fy2025.md)
+- **Margins expanding three consecutive years:** Total gross margin 46.9% (FY2025) → 46.2% (FY2024) → 44.1% (FY2023), driven by Services gross margin of 75.4%; Products gross margin slipped slightly on mix shift and tariff costs (source: 10-k-fy2025.md)
+- **Strong balance sheet, large obligations:** Cash + marketable securities $132.4B, but manufacturing purchase obligations of $56.2B (nearly all due within 12 months) and debt $91.3B — a supply chain commitment, not a distress signal (source: 10-k-fy2025.md)
+- **Aggressive capital return:** FY2025 buybacks $89.3B + dividends $15.4B = ~$104.7B returned to shareholders in a single year; R&D +10% YoY to $34.6B (source: 10-k-fy2025.md)
+- **Structural risks flagged by the 10-K itself:** (1) Greater China -4% in FY2025, the only region in decline (2) Tariffs on imports from China/India/Taiwan pressuring Products margin (3) Google search licensing agreement subject to court-ordered remedies as of Sept 2025 — revenue impact not yet quantified (source: 10-k-fy2025.md)
+
+---
+
+## 3. Latest earnings
+
+_Source: sources/AAPL/q2-2026-call.md (Q2 FY2026, quarter ended March 2026)_
+
+- **Record quarter:** Revenue $111.2B (+17% YoY), EPS $2.10 diluted (+22% YoY), gross margin 49.3% — above original guidance (source: q2-2026-call.md)
+- **iPhone unexpectedly strong:** $57.0B (+22% YoY) — March record driven by iPhone 17 family; Management cited IDC data showing market share gains (source: q2-2026-call.md)
+- **Services all-time record:** $31.0B (+16% YoY), gross margin 76.7% — confirms the mix shift thesis (source: q2-2026-call.md)
+- **Q3 FY2026 guidance:** Revenue growth +14% to +17% YoY; gross margin 47.5–48.5%; management warned memory costs will be "significantly higher" in June — no margin guidance beyond June (source: q2-2026-call.md)
+- **CEO transition:** Tim Cook steps down September 1, 2026; John Ternus (head of hardware) becomes CEO; Cook moves to Executive Chairman; company officially drops the net cash neutral target (source: q2-2026-call.md)
+
+---
+
+## 4. Bull case / Bear case
+
+**Bull**
+- Services has deep Switching Costs — users locked into iCloud, Apple Music, Apple TV+, AppleCare together find it difficult to leave, and 75%+ gross margins grow faster than revenue every year
+- iPhone 17 cycle stronger than expected — +22% YoY in the March quarter, with supply constraints still limiting upside, suggesting real demand may exceed reported figures
+- AI/Apple Intelligence deepens ecosystem Switching Costs further — on-device, private, embedded in the hardware cycle rather than a cloud service that is easy to migrate away from
+
+**Bear**
+- Memory cost headwind is not a single-quarter issue — management signaled "increasing impact" throughout the year while declining to give margin guidance beyond June
+- Greater China recovered in Q2 FY2026 but there is no structural proof yet — a +28% single-quarter rebound may reflect iPhone 17 pent-up demand, not a sustained trend
+- Google search deal already subject to court-ordered remedies — if it disappears it directly impacts Services growth; the 10-K says the outcome could be "materially adverse"
+
+---
+
+## 5. Kill conditions
+
+- **Services gross margin declines two consecutive quarters** — if the mix shift thesis is working, margin should expand; contraction signals something is broken in the Services engine
+- **Greater China declines again after Q2 FY2026 recovery** — if Q3 or Q4 China turns negative again, the bounce was cyclical not structural
+- **Ternus makes a large acquisition in his first year** — Apple under Cook rarely acquired large companies; if the new CEO changes capital allocation materially without clear rationale, the discipline thesis needs reassessing
+
+---
+
+## 6. What to ask before owning it
+
+1. **Google deal:** What % of Services revenue comes from Google search licensing? If it disappears entirely, what does the Services growth rate look like?
+2. **Memory cost:** Is this a normal cycle (chip shortage / pricing cycle) or structural because Apple permanently needs more memory for AI features?
+3. **China recovery:** Was the Q2 FY2026 China +28% result iPhone 17 pent-up demand, or evidence that the Apple brand is genuinely recovering in China? Watch Q3.
+4. **CEO transition:** What is John Ternus's track record on capital allocation? Any public statements on M&A philosophy or capital return targets?
+5. **Services concentration:** Services at 26% of total revenue — how distributed is it across App Store, AppleCare, iCloud, Advertising, Licensing? If App Store faces heavier regulation (DMA / DOJ), how much does that hit margin?`
+      }
     },
     {
       ticker: 'MCD',
       date: '2026-05-24',
-      preview: "McDonald's เป็น franchisor ขนาดใหญ่ที่สุดในโลก ประมาณ 95% ของร้านทั้งหมด 45,356 แห่งใน 100+ ประเทศดำเนินการโดย franchisee อิสระ บริษัทหาเงินจากค่าเช่าและ royalty ทำให้ revenue มีความมั่นคงสูงและ margin ดีกว่าร้านอาหารทั่วไป",
-      md: `# MCD — McDonald's Corporation
+      preview: {
+        th: "McDonald's เป็น franchisor ขนาดใหญ่ที่สุดในโลก ประมาณ 95% ของร้านทั้งหมด 45,356 แห่งใน 100+ ประเทศดำเนินการโดย franchisee อิสระ บริษัทหาเงินจากค่าเช่าและ royalty ทำให้ revenue มีความมั่นคงสูงและ margin ดีกว่าร้านอาหารทั่วไป",
+        en: "McDonald's is the world's largest franchisor — roughly 95% of its 45,356 restaurants across 100+ countries are run by independent franchisees. Revenue comes from rent and royalties, not from selling food directly, making it far more stable and margin-rich than typical restaurant operators."
+      },
+      md: {
+        th: `# MCD — McDonald's Corporation
 _Brief date: 2026-05-24_
 
 ---
@@ -262,11 +296,11 @@ McDonald's เป็น franchisor ขนาดใหญ่ที่สุดใ
 
 ## 2. Fundamentals signal
 
-- **Systemwide sales โตต่อเนื่อง:** FY2025 Systemwide sales $139.4B (+7% reported, +5% constant currency) และ global comp sales +3.1% ทุก segment เป็นบวก — direction ชัดเจนว่า franchise estate ยังขยายตัว (source: sources/MCD/10-k-fy2025.md)
-- **Operating margin ขยายตัว:** FY2025 operating margin 46.1% จาก 45.2% ปีก่อน ขับเคลื่อนโดย mix shift ไป fully franchised (franchise revenue มี incremental margin สูงกว่า company-operated มาก) (source: sources/MCD/10-k-fy2025.md)
-- **Cash generation แข็งแกร่ง:** Operating cash flow $10.6B (+12% YoY), FCF $7.2B (+8%) ใน FY2025 — FCF conversion ดีพอที่จะจ่ายปันผลและ buyback ควบคู่กับ capex ขยายสาขา (source: sources/MCD/10-k-fy2025.md)
-- **Capital allocation: dividend-first discipline:** จ่ายเงินคืนผู้ถือหุ้น $7.1B ใน FY2025; ปันผลขึ้น 5% ต่อเนื่อง — แสดงให้เห็นว่าบริษัทถือว่า dividend เป็น commitment ไม่ใช่ discretionary (source: sources/MCD/10-k-fy2025.md)
-- **จุดอ่อนโครงสร้างระยะสั้น — U.S. company-operated margin:** ร้านที่ McDonald's ถือเองในสหรัฐ (McOpCo) มี margin ต่ำกว่าที่ควรจะเป็น เพราะ over-invest ในแรงงานขณะที่ restraint การขึ้นราคา — management เรียกตรงๆ ว่า "not acceptable" และกำลังพิจารณา refranchising เพื่อแก้ไข (source: sources/MCD/q1-2026-call.md)
+- **Systemwide sales โตต่อเนื่อง:** FY2025 Systemwide sales $139.4B (+7% reported, +5% constant currency) และ global comp sales +3.1% ทุก segment เป็นบวก (source: sources/MCD/10-k-fy2025.md)
+- **Operating margin ขยายตัว:** FY2025 operating margin 46.1% จาก 45.2% ปีก่อน ขับเคลื่อนโดย mix shift ไป fully franchised (source: sources/MCD/10-k-fy2025.md)
+- **Cash generation แข็งแกร่ง:** Operating cash flow $10.6B (+12% YoY), FCF $7.2B (+8%) ใน FY2025 (source: sources/MCD/10-k-fy2025.md)
+- **Capital allocation: dividend-first discipline:** จ่ายเงินคืนผู้ถือหุ้น $7.1B ใน FY2025; ปันผลขึ้น 5% ต่อเนื่อง (source: sources/MCD/10-k-fy2025.md)
+- **จุดอ่อนโครงสร้างระยะสั้น — U.S. company-operated margin:** ร้านที่ McDonald's ถือเองในสหรัฐ (McOpCo) มี margin ต่ำกว่าที่ควรจะเป็น — management เรียกตรงๆ ว่า "not acceptable" และกำลังพิจารณา refranchising (source: sources/MCD/q1-2026-call.md)
 
 ---
 
@@ -274,66 +308,133 @@ McDonald's เป็น franchisor ขนาดใหญ่ที่สุดใ
 
 _Source: sources/MCD/q1-2026-call.md (Q1 FY2026, quarter ended March 2026)_
 
-- **Comp sales แข็งแกร่งทุก segment:** Global +3.8%, U.S. +3.9%, IOM +3.9%, IDL +3.4% — เป็นไตรมาสที่ positive ทั่วหน้า (source: q1-2026-call.md)
-- **Adjusted EPS $2.83** (รวม FX tailwind $0.13) vs. consensus $2.74; constant currency EPS +1% YoY; restaurant margins รวม $3.6B+; adjusted operating margin 46% (source: q1-2026-call.md)
-- **Q2 guidance: comp sales จะ decelerate อย่างมีนัย** เพราะ lap ไตรมาสที่มี Minecraft movie promotion ฮิตปีก่อน — April comps ติดลบเล็กน้อย; management บอกจะกลับมาเร่งตัวบน 2-year stack basis (source: q1-2026-call.md)
-- **Strategic priorities 3 เรื่อง:** (1) Value — McValue platform ใหม่ (EDAP items ต่ำกว่า $3 + meal deal bundles $4-6) เปิดตัว mid-April ทั่ว U.S.; (2) Beverages — McCafe refresh + crafted sodas เปิดตัว U.S. soft launch; Red Bull-infused drinks planned ปลายปี; (3) Chicken — chicken share (high teens%) ยังห่างไกล beef share (mid-40s%) และกำลัง gain อย่างต่อเนื่อง (source: q1-2026-call.md)
-- **Investor Day กันยายน 23, 2026 ที่ Chicago** — management ระบุชัดว่านี่คือ forum ที่จะประกาศ structural decisions เรื่อง refranchising และ remodel cycle ใหม่ (source: q1-2026-call.md)
+- **Comp sales แข็งแกร่งทุก segment:** Global +3.8%, U.S. +3.9%, IOM +3.9%, IDL +3.4% (source: q1-2026-call.md)
+- **Adjusted EPS $2.83** (รวม FX tailwind $0.13) vs. consensus $2.74; constant currency EPS +1% YoY; adjusted operating margin 46% (source: q1-2026-call.md)
+- **Q2 guidance: comp sales จะ decelerate อย่างมีนัย** เพราะ lap Minecraft movie promotion ปีก่อน — April comps ติดลบเล็กน้อย (source: q1-2026-call.md)
+- **Strategic priorities 3 เรื่อง:** (1) Value — McValue platform (EDAP ต่ำกว่า $3 + meal deal $4-6); (2) Beverages — McCafe refresh + crafted sodas + Red Bull drinks; (3) Chicken — chicken share (high teens%) กำลัง gain อย่างต่อเนื่อง (source: q1-2026-call.md)
+- **Investor Day กันยายน 23, 2026 ที่ Chicago** — forum สำหรับประกาศ structural decisions เรื่อง refranchising และ remodel cycle ใหม่ (source: q1-2026-call.md)
 
 ---
 
 ## 4. Bull case / Bear case
 
 **Bull**
-- Scale Economies ของ McDonald's ลึกมาก — 45,000+ ร้านสร้าง purchasing leverage, marketing amortization, และ supply chain density ที่ไม่มีคู่แข่งระดับภูมิภาคสามารถ replicate ได้ในเร็วๆ นี้ ทำให้ทุกๆ ร้านใหม่ที่เปิด cost ลดลง margin ขยาย
-- Franchise model ทำให้ revenue durability สูงผิดปกติ — ในช่วง downturn McDonald's ยัง collect ค่าเช่าและ royalty ในขณะที่ franchisee absorb ความเสี่ยงด้าน operation ตรงๆ บวกกับ beverage platform และ chicken growth ยังมี runway ยาว
-- Refranchising U.S. McOpCo ถ้าทำได้ จะ unlock margin อีกชั้นโดยไม่ต้องพึ่ง top-line growth — เป็น structural improvement ที่ผลตอบแทนชัดเจน
+- Scale Economies ของ McDonald's ลึกมาก — 45,000+ ร้านสร้าง purchasing leverage, marketing amortization, และ supply chain density ที่คู่แข่งระดับภูมิภาคสร้าง replicate ไม่ได้ในเร็วๆ นี้
+- Franchise model ทำให้ revenue durability สูงผิดปกติ — ในช่วง downturn McDonald's ยัง collect ค่าเช่าและ royalty ในขณะที่ franchisee absorb ความเสี่ยงด้าน operation
+- Refranchising U.S. McOpCo ถ้าทำได้ จะ unlock margin อีกชั้นโดยไม่ต้องพึ่ง top-line growth
 
 **Bear**
-- Franchisee cash flow กำลังถูกกดดันจาก beef inflation (โดยเฉพาะในยุโรป) และ lower-income traffic ยังต่ำกว่า pre-pressure levels — ถ้า franchisee จำนวนมากกดดันให้ McDonald's ลด royalty หรือช่วยค่า remodel มากขึ้น margin ของ McDonald's เองจะถูกกระทบโดยตรง
-- Unit expansion target 50,000 ร้านภายในปี 2027 กำลังถูกทบทวนเพราะ construction costs สูงขึ้นจาก supply chain disruptions — ถ้า pipeline หดตัวมากกว่าที่คาด growth thesis ที่อิงกับ new unit contribution จะอ่อนลง
-- การ lap Minecraft promotion และ consumer sentiment "heightened anxiety" บวกกับ gas price pressure บน lower-income cohort ทำให้ comp sales ใน Q2-Q3 2026 มีความเสี่ยงต่ำกว่าคาดได้ง่าย — และถ้า franchise system เริ่มสู้กับ value perception จาก fast casual ไม่ได้ Branding power จะเริ่มถูกตั้งคำถาม
+- Franchisee cash flow กำลังถูกกดดันจาก beef inflation (โดยเฉพาะในยุโรป) และ lower-income traffic ยังต่ำกว่า pre-pressure levels — ถ้า franchisee กดดันให้ลด royalty หรือช่วยค่า remodel มากขึ้น margin ของ McDonald's จะถูกกระทบ
+- Unit expansion target 50,000 ร้านภายใน 2027 กำลังถูกทบทวนเพราะ construction costs สูงขึ้น — ถ้า pipeline หดตัวมากกว่าที่คาด growth thesis จะอ่อนลง
+- การ lap Minecraft promotion + consumer anxiety + gas price pressure บน lower-income cohort ทำให้ comp sales ใน Q2-Q3 2026 มีความเสี่ยงต่ำกว่าคาดได้ง่าย
 
 ---
 
 ## 5. Kill conditions
 
-- **Franchisee cash flow ลดลง 2 ปีติดกัน โดยไม่มี recovery ใน pipeline:** Franchise model ทำงานได้ก็ต่อเมื่อ franchisee profitable — ถ้า operator ยืดไม่ไหว เปิดน้อยลง หรือ renegotiate terms หนักขึ้น revenue durability ของ McDonald's เองก็สั่นคลอน
-- **Comp sales ติดลบ 3 ไตรมาสติดต่อกัน โดยไม่มีคำอธิบายที่ชัดเจนว่าเป็น one-time:** การลบ comps เป็น signal ว่า value proposition ของ McDonald's กำลังแพ้ต่อ competition หรือ consumer shift — ถ้าเป็น structural ไม่ใช่ cycle thesis เรื่อง revenue durability ต้องทบทวน
-- **Refranchising ล้มเหลว + U.S. McOpCo margin ไม่ดีขึ้นภายใน 4 ไตรมาส:** ถ้า management ไม่สามารถ fix จุดอ่อนที่ยอมรับเองได้ หรือ refranchising ทำให้ get worse (เช่น franchisee ที่ซื้อไม่มีคุณภาพพอ) นั่นเป็น signal ว่า operational discipline กำลังหาย
+- **Franchisee cash flow ลดลง 2 ปีติดกัน โดยไม่มี recovery ใน pipeline:** Franchise model ทำงานได้ก็ต่อเมื่อ franchisee profitable — ถ้า operator ยืดไม่ไหว revenue durability ของ McDonald's เองก็สั่นคลอน
+- **Comp sales ติดลบ 3 ไตรมาสติดต่อกัน โดยไม่มีคำอธิบายที่ชัดเจนว่าเป็น one-time:** การลบ comps เป็น signal ว่า value proposition กำลังแพ้ต่อ competition หรือ consumer shift
+- **Refranchising ล้มเหลว + U.S. McOpCo margin ไม่ดีขึ้นภายใน 4 ไตรมาส:** ถ้า management ไม่สามารถ fix จุดอ่อนที่ยอมรับเองได้ นั่นเป็น signal ว่า operational discipline กำลังหาย
 
 ---
 
 ## 6. What to ask before owning it
 
-1. **Franchisee economics:** ณ ปัจจุบัน franchisee average cash-on-cash return อยู่ที่เท่าไหร่เทียบกับ 3 ปีก่อน? ถ้า return ลดลงชัดเจน แรงจูงใจในการเปิดร้านใหม่จะหายไปอย่างไร?
-2. **Refranchising timeline:** McDonald's จะ refranchise U.S. McOpCo ภายในกี่ปี? จะมี dilution ต่อ earnings ระหว่างกระบวนการไหม? Investor Day กันยายน 2026 ควรให้คำตอบนี้
-3. **Beverage platform economics:** McCafe refresh และ Red Bull drinks มี margin profile เป็นยังไงเทียบกับ core food? ถ้า beverage เป็น higher-margin และ stickier — นั่นขยาย thesis; ถ้า margin ใกล้เคียง food ก็แค่ diversification
-4. **Lower-income cohort:** traffic ของ lower-income consumer ฟื้นตัวแค่ไหนแล้ว? ถ้า cohort นี้ยังไม่กลับมา value perception ของ McDonald's ถูกกัดกร่อนไปมากแค่ไหนถาวร?
-5. **Unit expansion discipline:** ใน pipeline ที่กำลัง "relook" อยู่ — สัดส่วนร้านที่ถูก drop เพราะ return ไม่ถึงเกณฑ์คืออะไร? ถ้ามากกว่า 20% ของ pipeline ที่ announce ไว้ นั่นหมายความว่า growth algorithm ที่บอกนักลงทุนต้องถูก revisit`
-    },
-    {
-      ticker: 'PG',
-      date: '2026-05-24',
-      preview: 'Procter & Gamble เป็นบริษัทสินค้าอุปโภคบริโภคประจำวันชั้นนำของโลก ขายผลิตภัณฑ์แบรนด์ชื่อดังกว่า 65 แบรนด์ใน ~180 ประเทศ ตั้งแต่ผงซักฟอก (Tide, Ariel), ผ้าอ้อม (Pampers) ไปจนถึงสกินแคร์ (Olay, SK-II) กลุ่มลูกค้าหลักคือผู้บริโภคทั่วไปผ่าน retail ขนาดใหญ่',
-      md: `# PG — The Procter & Gamble Company
+1. **Franchisee economics:** ณ ปัจจุบัน franchisee average cash-on-cash return อยู่ที่เท่าไหร่เทียบกับ 3 ปีก่อน?
+2. **Refranchising timeline:** McDonald's จะ refranchise U.S. McOpCo ภายในกี่ปี? จะมี dilution ต่อ earnings ระหว่างกระบวนการไหม?
+3. **Beverage platform economics:** McCafe refresh และ Red Bull drinks มี margin profile เป็นยังไงเทียบกับ core food?
+4. **Lower-income cohort:** traffic ของ lower-income consumer ฟื้นตัวแค่ไหนแล้ว?
+5. **Unit expansion discipline:** ใน pipeline ที่กำลัง "relook" อยู่ — สัดส่วนร้านที่ถูก drop เพราะ return ไม่ถึงเกณฑ์คืออะไร?`,
+        en: `# MCD — McDonald's Corporation
 _Brief date: 2026-05-24_
 
 ---
 
 ## 1. Company snapshot
 
-Procter & Gamble เป็นบริษัทสินค้าอุปโภคบริโภคประจำวันชั้นนำของโลก ขายผลิตภัณฑ์แบรนด์ชื่อดังกว่า 65 แบรนด์ใน ~180 ประเทศ ตั้งแต่ผงซักฟอก (Tide, Ariel), ผ้าอ้อม (Pampers), ยาสีฟัน (Oral-B, Crest), มีดโกน (Gillette) ไปจนถึงสกินแคร์ (Olay, SK-II) กลุ่มลูกค้าหลักคือผู้บริโภคทั่วไปผ่าน retail ขนาดใหญ่ โดย Walmart รายเดียวคิดเป็น 16% ของยอดขายรวม บริษัทแบ่งเป็น 5 segment โดย Fabric & Home Care (36% ของ net sales) เป็น segment ใหญ่สุด และมากกว่าครึ่งของรายได้รวมมาจากตลาดนอกสหรัฐ ทำให้มีทั้ง FX exposure สูงและ growth opportunity ในตลาดเกิดใหม่
+McDonald's is the world's largest franchisor — approximately 95% of its 45,356 restaurants across 100+ countries are operated by independent franchisees. The company earns money from rent and royalties (calculated as a % of franchisee sales), not from selling food directly, making revenue far more stable and margin-rich than typical restaurant operators. Revenue is split across 3 segments: U.S. (largest market), International Operated Markets (IOM — Europe, Australia), and International Developmental Licensed (IDL — 75+ countries including China and Japan, where McDonald's holds equity stakes but does not build stores itself).
 
 ---
 
 ## 2. Fundamentals signal
 
-- **Revenue แทบไม่โต แต่กำลัง stabilize:** FY2025 net sales $84.3B vs. $84.0B ปีก่อน — organic sales +2% แต่ถูก FX (-1%) และ portfolio divestiture (-1%) กิน growth เป็นศูนย์ใน headline ทิศทางชัดว่ากำลังพยายาม stabilize ไม่ใช่ grow หนัก (source: sources/PG/10-k-fy2025.md)
-- **Operating margin ขยายด้วยการตัด cost ไม่ใช่ gross margin:** operating margin +220 bps สู่ 24.3% เพราะ SG&A ลด แต่ gross margin กลับลง 20 bps สู่ 51.2% จาก commodity costs, tariffs และ unfavorable mix — หมายความว่า expansion มาจาก overhead efficiency ไม่ใช่ pricing power ที่ core product level (source: sources/PG/10-k-fy2025.md)
-- **FCF productivity ต่ำกว่าเป้าตัวเอง:** Adjusted FCF ลดจาก $16.9B เป็น $14.6B; productivity 87% ต่ำกว่า target 90%+ ที่บริษัทประกาศไว้ในระยะยาว — ต้องจับตาว่า FY2026 จะ recover หรือไม่ (source: sources/PG/10-k-fy2025.md)
-- **Capital allocation: dividend-first แต่มี restructuring ใหม่กด:** คืนเงินผู้ถือหุ้น ~$14B ใน FY2025 ผ่านปันผลและ buyback พร้อมกับประกาศ restructuring plan มิถุนายน 2025 ($1.5-2.0B before-tax ใน 2 ปี, ลด non-manufacturing headcount 7,000 คน) — แสดงว่าโครงสร้างต้นทุนยังหนักเกินไปและกำลังแก้ (source: sources/PG/10-k-fy2025.md)
-- **Balance sheet: leverage สูงกว่าที่เห็น:** Total debt $34.9B ($9.6B ครบกำหนดใน 1 ปี); current liabilities เกิน current assets $10.7B — ไม่ใช่สัญญาณวิกฤตเพราะ credit rating ดี (Aa3/AA-) และ FCF แข็งแกร่ง แต่ flexibility ไม่ได้มีล้นเหลือ (source: sources/PG/10-k-fy2025.md)
+- **Systemwide sales growing steadily:** FY2025 Systemwide sales $139.4B (+7% reported, +5% constant currency); global comp sales +3.1% with every segment positive (source: sources/MCD/10-k-fy2025.md)
+- **Operating margin expanding:** FY2025 operating margin 46.1% vs. 45.2% prior year, driven by mix shift toward fully franchised (source: sources/MCD/10-k-fy2025.md)
+- **Strong cash generation:** Operating cash flow $10.6B (+12% YoY), FCF $7.2B (+8%) in FY2025 (source: sources/MCD/10-k-fy2025.md)
+- **Dividend-first capital discipline:** $7.1B returned to shareholders in FY2025; dividend raised 5% — signals the company treats dividend as a commitment, not discretionary (source: sources/MCD/10-k-fy2025.md)
+- **Near-term structural weakness — U.S. company-operated margin:** McDonald's-owned stores (McOpCo) are running margins below where they should be — management called this "not acceptable" and is evaluating refranchising as the fix (source: sources/MCD/q1-2026-call.md)
+
+---
+
+## 3. Latest earnings
+
+_Source: sources/MCD/q1-2026-call.md (Q1 FY2026, quarter ended March 2026)_
+
+- **Comp sales strong across all segments:** Global +3.8%, U.S. +3.9%, IOM +3.9%, IDL +3.4% — a broadly positive quarter (source: q1-2026-call.md)
+- **Adjusted EPS $2.83** (including $0.13 FX tailwind) vs. consensus $2.74; constant currency EPS +1% YoY; adjusted operating margin 46% (source: q1-2026-call.md)
+- **Q2 guidance: comp sales will decelerate meaningfully** due to lapping the prior year's Minecraft movie promotion — April comps slightly negative (source: q1-2026-call.md)
+- **Three strategic priorities:** (1) Value — McValue platform (EDAP items under $3 + meal deal bundles $4–6); (2) Beverages — McCafe refresh + crafted sodas + Red Bull drinks; (3) Chicken — chicken share (high teens%) still far below beef share (mid-40s%) with ongoing gains (source: q1-2026-call.md)
+- **Investor Day September 23, 2026 in Chicago** — management flagged this as the forum to announce structural decisions on refranchising and the next remodel cycle (source: q1-2026-call.md)
+
+---
+
+## 4. Bull case / Bear case
+
+**Bull**
+- McDonald's Scale Economies are deep — 45,000+ restaurants create purchasing leverage, marketing amortization, and supply chain density that no regional competitor can replicate quickly, meaning each new store opened lowers unit costs and expands margins
+- Franchise model creates unusually durable revenue — during downturns McDonald's still collects rent and royalties while franchisees directly absorb operational risk; plus beverage platform and chicken growth still have long runway
+- Refranchising U.S. McOpCo, if executed, would unlock another layer of margin without requiring top-line growth — a structural improvement with clear payoff
+
+**Bear**
+- Franchisee cash flows are being pressured by beef inflation (especially in Europe) and lower-income traffic still below pre-pressure levels — if franchisees push McDonald's to cut royalties or contribute more to remodel costs, McDonald's own margins get hit directly
+- The 50,000-restaurant expansion target by 2027 is being reconsidered due to construction cost increases — if the pipeline shrinks more than expected, the growth thesis tied to new unit contribution weakens
+- Lapping the Minecraft promotion and consumer "heightened anxiety" plus gas price pressure on lower-income cohorts creates an easy path for comp sales to miss in Q2–Q3 2026
+
+---
+
+## 5. Kill conditions
+
+- **Franchisee cash flow down two consecutive years with no recovery in the pipeline:** The franchise model only works when franchisees are profitable — if operators can't sustain, open fewer stores, or renegotiate terms aggressively, McDonald's own revenue durability is undermined
+- **Comp sales negative for three consecutive quarters without a clear one-time explanation:** Negative comps signal McDonald's value proposition is losing to competition or consumer shift — if structural rather than cyclical, the revenue durability thesis needs revisiting
+- **Refranchising fails + U.S. McOpCo margin doesn't improve within 4 quarters:** If management can't fix a weakness they acknowledged themselves, that signals operational discipline is eroding
+
+---
+
+## 6. What to ask before owning it
+
+1. **Franchisee economics:** What is the current average franchisee cash-on-cash return compared to 3 years ago? If returns have dropped materially, how does that affect the incentive to open new stores?
+2. **Refranchising timeline:** How many years will it take to refranchise U.S. McOpCo? Will there be earnings dilution during the process? Investor Day September 2026 should answer this.
+3. **Beverage platform economics:** What is the margin profile of McCafe refresh and Red Bull drinks vs. core food? Higher-margin and stickier extends the thesis; similar margins means it's just diversification.
+4. **Lower-income cohort:** How much has lower-income consumer traffic recovered? If this cohort still hasn't returned, how much has McDonald's value perception been permanently eroded?
+5. **Unit expansion discipline:** In the pipeline currently being "relooked" — what share of announced pipeline is being dropped because returns don't meet hurdle rates? More than 20% means the growth algorithm needs to be revisited.`
+      }
+    },
+    {
+      ticker: 'PG',
+      date: '2026-05-24',
+      preview: {
+        th: 'Procter & Gamble เป็นบริษัทสินค้าอุปโภคบริโภคประจำวันชั้นนำของโลก ขายผลิตภัณฑ์แบรนด์ชื่อดังกว่า 65 แบรนด์ใน ~180 ประเทศ ตั้งแต่ผงซักฟอก (Tide, Ariel) ไปจนถึงสกินแคร์ (Olay, SK-II) Walmart รายเดียวคิดเป็น 16% ของยอดขายรวม',
+        en: 'Procter & Gamble is one of the world\'s leading consumer goods companies, selling over 65 well-known brands across ~180 countries — from laundry detergent (Tide, Ariel) to skincare (Olay, SK-II). Walmart alone accounts for 16% of total sales.'
+      },
+      md: {
+        th: `# PG — The Procter & Gamble Company
+_Brief date: 2026-05-24_
+
+---
+
+## 1. Company snapshot
+
+Procter & Gamble เป็นบริษัทสินค้าอุปโภคบริโภคประจำวันชั้นนำของโลก ขายผลิตภัณฑ์แบรนด์ชื่อดังกว่า 65 แบรนด์ใน ~180 ประเทศ ตั้งแต่ผงซักฟอก (Tide, Ariel), ผ้าอ้อม (Pampers), ยาสีฟัน (Oral-B, Crest), มีดโกน (Gillette) ไปจนถึงสกินแคร์ (Olay, SK-II) กลุ่มลูกค้าหลักคือผู้บริโภคทั่วไปผ่าน retail ขนาดใหญ่ โดย Walmart รายเดียวคิดเป็น 16% ของยอดขายรวม บริษัทแบ่งเป็น 5 segment โดย Fabric & Home Care (36% ของ net sales) เป็น segment ใหญ่สุด และมากกว่าครึ่งของรายได้รวมมาจากตลาดนอกสหรัฐ
+
+---
+
+## 2. Fundamentals signal
+
+- **Revenue แทบไม่โต แต่กำลัง stabilize:** FY2025 net sales $84.3B vs. $84.0B ปีก่อน — organic sales +2% แต่ถูก FX (-1%) และ portfolio divestiture (-1%) กิน growth เป็นศูนย์ใน headline (source: sources/PG/10-k-fy2025.md)
+- **Operating margin ขยายด้วยการตัด cost ไม่ใช่ gross margin:** operating margin +220 bps สู่ 24.3% เพราะ SG&A ลด แต่ gross margin กลับลง 20 bps สู่ 51.2% จาก commodity costs, tariffs และ unfavorable mix (source: sources/PG/10-k-fy2025.md)
+- **FCF productivity ต่ำกว่าเป้าตัวเอง:** Adjusted FCF ลดจาก $16.9B เป็น $14.6B; productivity 87% ต่ำกว่า target 90%+ (source: sources/PG/10-k-fy2025.md)
+- **Capital allocation: dividend-first แต่มี restructuring ใหม่กด:** คืนเงินผู้ถือหุ้น ~$14B ใน FY2025 พร้อมกับประกาศ restructuring plan มิถุนายน 2025 ($1.5-2.0B before-tax ใน 2 ปี, ลด non-manufacturing headcount 7,000 คน) (source: sources/PG/10-k-fy2025.md)
+- **Balance sheet: leverage สูงกว่าที่เห็น:** Total debt $34.9B ($9.6B ครบกำหนดใน 1 ปี); current liabilities เกิน current assets $10.7B — ไม่ใช่สัญญาณวิกฤตเพราะ credit rating ดี (Aa3/AA-) แต่ flexibility ไม่ได้มีล้นเหลือ (source: sources/PG/10-k-fy2025.md)
 
 ---
 
@@ -341,32 +442,32 @@ Procter & Gamble เป็นบริษัทสินค้าอุปโภ
 
 _Source: sources/PG/q3-2026-call.md (Q3 FY2026)_
 
-- **Organic sales +3% ทุก category และทุก region บวก:** volume +2%, pricing +1%, mix flat; North America +4%, Latin America +5%, Greater China +3%, Europe +2% — breadth กว้างกว่าที่ตลาดคาด แต่ ~1 point เป็น Easter pull-forward จาก Q4 ดังนั้น underlying closer to 3% (source: q3-2026-call.md)
-- **Core EPS $1.59 (+3% YoY), beat consensus $1.55;** แต่ currency-neutral EPS แทบไม่โต (flat) — FX tailwind ช่วยตัวเลข headline อยู่ (source: q3-2026-call.md)
-- **Margin ถูกกด:** Gross margin -100 bps; core operating margin -80 bps; productivity +330 bps ถูก reinvestment กลบหมด — management เลือกปกป้อง brand investment แม้ margin จะแคบลง (source: q3-2026-call.md)
-- **FY2026 guidance ยืนยัน แต่คาดจะอยู่ที่ lower end:** organic sales in line to 4%; core EPS $6.83–7.09 (0–4% growth) — headwinds รวม: tariff ~$500M before-tax, Middle East conflict ~$150M after-tax (เกือบทั้งหมดตกใน Q4), interest+tax ~$250M after-tax (source: q3-2026-call.md)
-- **Innovation เป็น narrative หลัก:** Tide liquid reformulation (25 ปีไม่ทำ) ทำให้ Tide โต mid-teens; SK-II +18% globally; Baby Care China +19%; Fairy Skip the Soak UK ทำ household penetration +5 pts — management เชื่อว่าถ้า innovate จริงผู้บริโภคยอมจ่ายเพิ่ม (source: q3-2026-call.md)
+- **Organic sales +3% ทุก category และทุก region บวก:** volume +2%, pricing +1%, mix flat; North America +4%, Latin America +5%, Greater China +3%, Europe +2% (source: q3-2026-call.md)
+- **Core EPS $1.59 (+3% YoY), beat consensus $1.55;** แต่ currency-neutral EPS แทบไม่โต (flat) — FX tailwind ช่วยตัวเลข headline (source: q3-2026-call.md)
+- **Margin ถูกกด:** Gross margin -100 bps; core operating margin -80 bps; productivity +330 bps ถูก reinvestment กลบหมด (source: q3-2026-call.md)
+- **FY2026 guidance ยืนยัน แต่คาดจะอยู่ที่ lower end:** organic sales in line to 4%; core EPS $6.83–7.09 (0–4% growth) — headwinds: tariff ~$500M before-tax, Middle East ~$150M after-tax, interest+tax ~$250M after-tax (source: q3-2026-call.md)
+- **Innovation เป็น narrative หลัก:** Tide liquid reformulation (25 ปีไม่ทำ) ทำให้ Tide โต mid-teens; SK-II +18% globally; Baby Care China +19%; Fairy Skip the Soak UK ทำ household penetration +5 pts (source: q3-2026-call.md)
 
 ---
 
 ## 4. Bull case / Bear case
 
 **Bull**
-- Branding ที่สร้างมาหลายสิบปี (Tide, Pampers, Gillette, Oral-B) ให้ pricing leverage ที่ยากจะ replicate ในระยะสั้น — การที่ management เชื่อมการขึ้นราคากับ product upgrade ทุกครั้งแทนการขึ้นราคา blanket แสดงว่ายังมี consumer trust เหลืออยู่พอที่จะ command premium
-- Scale Economies ใน 180 ประเทศทำให้ R&D, marketing, และ supply chain cost per unit ต่ำกว่าคู่แข่งระดับ regional อย่างมีนัยสำคัญ — ทำให้ productivity $2.0-2.2B ต่อปีเป็น structural advantage ที่ยากจะ match
+- Branding ที่สร้างมาหลายสิบปี (Tide, Pampers, Gillette, Oral-B) ให้ pricing leverage ที่ยากจะ replicate — management เชื่อมการขึ้นราคากับ product upgrade ทุกครั้งแทนการขึ้นราคา blanket แสดงว่ายังมี consumer trust เหลืออยู่
+- Scale Economies ใน 180 ประเทศทำให้ R&D, marketing, และ supply chain cost per unit ต่ำกว่าคู่แข่งระดับ regional อย่างมีนัยสำคัญ
 - Supply Chain 3.0 + AI/automation ที่กำลัง scale อยู่มีโอกาสดึง 2030 roadmap มาเร็วขึ้น ถ้าทำได้จะเป็น margin tailwind ต่อเนื่อง
 
 **Bear**
-- SK-II China เป็น structural risk ไม่ใช่แค่ cycle — consumer nationalism ในจีนที่หันไปซื้อ local premium brand (เช่น Proya, Florasis) กดดัน SK-II โดยตรง และถ้าแนวโน้มนี้ลึกกว่าที่ management ยอมรับ Beauty segment margin จะหดต่อเนื่อง
-- CEO transition (Jejurikar รับตำแหน่งมกราคม 2026) + restructuring ขนาดใหญ่เกิดพร้อมกัน — ความเสี่ยงว่า execution จะสะดุดในช่วงที่ต้องการ focus มากที่สุด โดยเฉพาะถ้า Middle East conflict ทำให้ Q4 FY2026 ออกมาแย่และ CEO ใหม่ต้องตั้งหลักใหม่ทั้งหมดตั้งแต่ต้น
-- Tariff + commodity inflation กดทั้ง gross margin ของ PG และ franchisee-equivalent (franchisee ที่นี่คือ supplier network) — ถ้า pricing power ไม่พอ absorb $1B+ headwind โดยไม่ volume loss, FCF productivity จะต่ำกว่า 90% ต่อไปอีกหลายปี
+- SK-II China เป็น structural risk ไม่ใช่แค่ cycle — consumer nationalism ในจีนที่หันไปซื้อ local premium brand (เช่น Proya, Florasis) กดดัน SK-II โดยตรง
+- CEO transition (Jejurikar รับตำแหน่งมกราคม 2026) + restructuring ขนาดใหญ่เกิดพร้อมกัน — ความเสี่ยง execution สะดุดในช่วงที่ต้องการ focus มากที่สุด
+- Tariff + commodity inflation กดทั้ง gross margin — ถ้า pricing power ไม่พอ absorb $1B+ headwind โดยไม่ volume loss, FCF productivity จะต่ำกว่า 90% ต่อไปอีกหลายปี
 
 ---
 
 ## 5. Kill conditions
 
-- **Organic sales ติดลบ 2 ไตรมาสติดกัน โดยที่ไม่มี one-time explanation:** สินค้า FMCG ที่ใช้ทุกวัน (ผงซักฟอก, ยาสีฟัน, ผ้าอ้อม) ไม่ควรติดลบเป็น pattern — ถ้าเกิดแสดงว่า private label กำลัง win หรือ brand equity เสื่อมจริง ซึ่งทั้งสองอย่างกลับยากมาก
-- **FCF productivity ต่ำกว่า 80% ต่อเนื่อง 3 ไตรมาส:** ถ้าเลิกทำได้ตามเป้า 90%+ ที่ตัวเองวาง dividend sustainability และ buyback capacity จะถูกตั้งคำถาม — เพราะบริษัทผูก payout ไว้กับ FCF
+- **Organic sales ติดลบ 2 ไตรมาสติดกัน โดยที่ไม่มี one-time explanation:** สินค้า FMCG ที่ใช้ทุกวันไม่ควรติดลบเป็น pattern — ถ้าเกิดแสดงว่า private label กำลัง win หรือ brand equity เสื่อมจริง
+- **FCF productivity ต่ำกว่า 80% ต่อเนื่อง 3 ไตรมาส:** ถ้าเลิกทำได้ตามเป้า 90%+ dividend sustainability และ buyback capacity จะถูกตั้งคำถาม
 - **Jejurikar เปลี่ยน capital allocation อย่างมีนัย:** เช่น ทำ large acquisition ($5B+) หรือลด dividend growth ภายใน 2 ปีแรก — 70 ปีที่ขึ้นปันผลทุกปีเป็น signal ของ discipline; ถ้า CEO ใหม่ break pattern นี้ thesis เรื่อง predictability ของ capital return ต้องทบทวน
 
 ---
@@ -374,10 +475,73 @@ _Source: sources/PG/q3-2026-call.md (Q3 FY2026)_
 ## 6. What to ask before owning it
 
 1. **Innovation-linked pricing:** ผู้บริโภคในตลาดหลัก (U.S., Europe) ยอมรับการขึ้นราคาที่มาพร้อม product upgrade จริงไหม? ลอง track unit volume ของ Tide EVO และ Oral-B upgrade ใน 2-3 ไตรมาสข้างหน้า
-2. **SK-II และ China Beauty:** แนวโน้ม SK-II ที่หายไปใน FY2025 เป็น cyclical (ผู้บริโภคจีนกำลัง tighten budget ชั่วคราว) หรือ structural (brand shift ไปหา local brands ถาวร)? มี market share data ที่ verify ได้ไหม?
-3. **CEO Jejurikar:** ในช่วง 6-12 เดือนแรก มี signal อะไรที่บ่งบอก strategic priorities ใหม่ที่แตกต่างจาก Moeller? โดยเฉพาะเรื่อง portfolio simplification vs. diversification
-4. **Middle East + tariff headwinds:** สิ่งที่ management บอกว่าเป็น $1B+ headwind สำหรับ FY2026 นั้น — มีแผน offset ที่ชัดเจนแค่ไหน (productivity vs. pricing vs. absorb)? และถ้า Brent ยังอยู่สูง headwind นี้จะยืดไปถึง FY2027 เต็มปีไหม?
-5. **Restructuring ROI:** การลด 7,000 headcount ใน 2 ปีจะ save ได้กี่ % ของ overhead base? ต้นทุน $1.5-2.0B ที่จ่ายเพื่อ restructure จะ payback ใน horizon กี่ปี?`
+2. **SK-II และ China Beauty:** แนวโน้ม SK-II ที่หายไปใน FY2025 เป็น cyclical หรือ structural (brand shift ไปหา local brands ถาวร)? มี market share data ที่ verify ได้ไหม?
+3. **CEO Jejurikar:** ในช่วง 6-12 เดือนแรก มี signal อะไรที่บ่งบอก strategic priorities ใหม่ที่แตกต่างจาก Moeller?
+4. **Middle East + tariff headwinds:** มีแผน offset ที่ชัดเจนแค่ไหน? และถ้า Brent ยังอยู่สูง headwind นี้จะยืดไปถึง FY2027 เต็มปีไหม?
+5. **Restructuring ROI:** การลด 7,000 headcount จะ save ได้กี่ % ของ overhead base? ต้นทุน $1.5-2.0B จะ payback ใน horizon กี่ปี?`,
+        en: `# PG — The Procter & Gamble Company
+_Brief date: 2026-05-24_
+
+---
+
+## 1. Company snapshot
+
+Procter & Gamble is one of the world's leading consumer goods companies, selling over 65 well-known brands across ~180 countries — from laundry detergent (Tide, Ariel), diapers (Pampers), and toothpaste (Oral-B, Crest) to razors (Gillette) and skincare (Olay, SK-II). The core customer base is everyday consumers through large-format retail, with Walmart alone representing 16% of total sales. The company is organized into 5 segments with Fabric & Home Care (36% of net sales) being the largest, and more than half of total revenue comes from markets outside the U.S., creating both high FX exposure and growth opportunity in emerging markets.
+
+---
+
+## 2. Fundamentals signal
+
+- **Revenue barely growing but stabilizing:** FY2025 net sales $84.3B vs. $84.0B prior year — organic sales +2% but eaten by FX (-1%) and portfolio divestitures (-1%), yielding zero headline growth (source: sources/PG/10-k-fy2025.md)
+- **Operating margin expanding through cost cuts, not gross margin:** operating margin +220 bps to 24.3% from SG&A reductions, but gross margin fell 20 bps to 51.2% from commodity costs, tariffs, and unfavorable mix — expansion comes from overhead efficiency, not pricing power at the product level (source: sources/PG/10-k-fy2025.md)
+- **FCF productivity below own targets:** Adjusted FCF dropped from $16.9B to $14.6B; productivity 87%, below the 90%+ long-term target (source: sources/PG/10-k-fy2025.md)
+- **Dividend-first but new restructuring adds pressure:** ~$14B returned to shareholders in FY2025, alongside a June 2025 restructuring plan ($1.5–2.0B before-tax over 2 years, cutting 7,000 non-manufacturing headcount) — signals the cost structure was too heavy (source: sources/PG/10-k-fy2025.md)
+- **Balance sheet: leverage higher than it looks:** Total debt $34.9B ($9.6B due within 1 year); current liabilities exceed current assets by $10.7B — not a crisis given strong credit ratings (Aa3/AA-), but financial flexibility isn't abundant (source: sources/PG/10-k-fy2025.md)
+
+---
+
+## 3. Latest earnings
+
+_Source: sources/PG/q3-2026-call.md (Q3 FY2026)_
+
+- **Organic sales +3% with every category and every region positive:** volume +2%, pricing +1%, mix flat; North America +4%, Latin America +5%, Greater China +3%, Europe +2% (source: q3-2026-call.md)
+- **Core EPS $1.59 (+3% YoY), beat consensus $1.55;** but currency-neutral EPS was roughly flat — FX tailwind is helping the headline number (source: q3-2026-call.md)
+- **Margins under pressure:** Gross margin -100 bps; core operating margin -80 bps; productivity +330 bps fully offset by reinvestment — management chose to protect brand investment even as margins narrowed (source: q3-2026-call.md)
+- **FY2026 guidance confirmed but expected at lower end:** organic sales in-line to 4%; core EPS $6.83–7.09 (0–4% growth) — headwinds include: tariffs ~$500M before-tax, Middle East conflict ~$150M after-tax, interest+tax ~$250M after-tax (source: q3-2026-call.md)
+- **Innovation is the central narrative:** Tide liquid reformulation (first in 25 years) drove Tide to grow mid-teens; SK-II +18% globally; Baby Care China +19%; Fairy Skip the Soak UK added +5 pts household penetration (source: q3-2026-call.md)
+
+---
+
+## 4. Bull case / Bear case
+
+**Bull**
+- Decades of brand equity (Tide, Pampers, Gillette, Oral-B) provide pricing leverage that is difficult to replicate — the fact that management links every price increase to a product upgrade rather than blanket price hikes signals enough residual consumer trust to command a premium
+- Scale Economies across 180 countries mean R&D, marketing, and supply chain cost per unit are materially lower than regional competitors — making $2.0–2.2B of annual productivity a structural advantage that is hard to match
+- Supply Chain 3.0 + AI/automation scaling up could pull the 2030 roadmap forward; if successful, this represents a sustained margin tailwind
+
+**Bear**
+- SK-II China is a structural risk, not just a cycle — consumer nationalism in China shifting to local premium brands (e.g., Proya, Florasis) directly pressures SK-II, and if this trend is deeper than management acknowledges, Beauty segment margins will keep compressing
+- CEO transition (Jejurikar took over January 2026) + large restructuring happening simultaneously — execution risk in the period that demands the most focus, especially if the Middle East conflict causes Q4 FY2026 to disappoint
+- Tariff + commodity inflation pressures both gross margin and the supplier network — if pricing power is insufficient to absorb $1B+ in headwinds without volume loss, FCF productivity will remain below 90% for years
+
+---
+
+## 5. Kill conditions
+
+- **Organic sales negative for two consecutive quarters without a one-time explanation:** Daily-use FMCG (laundry detergent, toothpaste, diapers) should not show negative trends — if they do, it signals private label is winning or brand equity is genuinely eroding, both hard to reverse
+- **FCF productivity below 80% for three consecutive quarters:** If the company can no longer hit its own 90%+ target, dividend sustainability and buyback capacity come into question — because payout is tied to FCF
+- **Jejurikar materially changes capital allocation:** e.g., a large acquisition ($5B+) or slowing dividend growth within the first two years — 70 consecutive years of annual dividend increases signals discipline; if the new CEO breaks this pattern, the capital return thesis must be revisited
+
+---
+
+## 6. What to ask before owning it
+
+1. **Innovation-linked pricing:** Are consumers in key markets (U.S., Europe) genuinely accepting price increases tied to product upgrades? Track unit volumes of Tide EVO and Oral-B upgrades over the next 2–3 quarters.
+2. **SK-II and China Beauty:** Is SK-II's absence in FY2025 cyclical (consumers temporarily tightening) or structural (permanent brand shift to local brands)? Is there market share data to verify?
+3. **CEO Jejurikar:** In the first 6–12 months, what signals suggest strategic priorities that differ meaningfully from Moeller's? Especially on portfolio simplification vs. diversification.
+4. **Middle East + tariff headwinds:** How concrete is the offset plan (productivity vs. pricing vs. absorb)? And if Brent stays elevated, does this headwind extend into a full FY2027?
+5. **Restructuring ROI:** How much of the overhead base will the 7,000 headcount reduction save? How many years until the $1.5–2.0B restructuring cost pays back?`
+      }
     }
   ];
 
@@ -391,7 +555,6 @@ _Source: sources/PG/q3-2026-call.md (Q3 FY2026)_
     for (let i = 0; i < lines.length; i++) {
       let line = lines[i];
 
-      // Headings
       if (/^### /.test(line)) {
         if (inList) { html += '</ul>'; inList = false; }
         html += '<h3>' + inline(line.slice(4)) + '</h3>';
@@ -407,15 +570,11 @@ _Source: sources/PG/q3-2026-call.md (Q3 FY2026)_
         html += '<h1>' + inline(line.slice(2)) + '</h1>';
         continue;
       }
-
-      // HR
       if (/^---/.test(line)) {
         if (inList) { html += '</ul>'; inList = false; }
         html += '<hr>';
         continue;
       }
-
-      // List items
       if (/^- /.test(line)) {
         if (!inList) { html += '<ul>'; inList = true; }
         html += '<li>' + inline(line.slice(2)) + '</li>';
@@ -426,16 +585,8 @@ _Source: sources/PG/q3-2026-call.md (Q3 FY2026)_
         html += '<li>' + inline(line.replace(/^\d+\. /, '')) + '</li>';
         continue;
       }
-
-      // Close list
       if (inList) { html += '</ul>'; inList = false; }
-
-      // Empty line
-      if (line.trim() === '') {
-        continue;
-      }
-
-      // Paragraph
+      if (line.trim() === '') continue;
       html += '<p>' + inline(line) + '</p>';
     }
 
@@ -444,39 +595,42 @@ _Source: sources/PG/q3-2026-call.md (Q3 FY2026)_
   }
 
   function inline(text) {
-    // Bold
     text = text.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    // Italic (underscore)
     text = text.replace(/_(.+?)_/g, '<em>$1</em>');
-    // Inline code
     text = text.replace(/`(.+?)`/g, '<code>$1</code>');
-    // Escape any remaining < >
     return text;
   }
 
-  // ─── UI logic ──────────────────────────────────────────────────────────────
+  // ─── State ─────────────────────────────────────────────────────────────────
+
+  let lang = 'th';
+  let activeCard = null;
+  let activeBriefIdx = null;
+
+  // ─── Build gallery ─────────────────────────────────────────────────────────
 
   const gallery = document.getElementById('gallery');
   const wrapper = document.getElementById('briefWrapper');
-  const body = document.getElementById('briefBody');
+  const bodyEl = document.getElementById('briefBody');
   const closeBtn = document.getElementById('briefClose');
-
-  let activeCard = null;
+  const subtitleEl = document.getElementById('subtitle');
 
   briefs.forEach((b, idx) => {
     const card = document.createElement('div');
     card.className = 'card';
+    card.id = 'card-' + idx;
     card.innerHTML =
       '<div class="card-ticker">' + b.ticker + '</div>' +
       '<div class="card-date">' + b.date + '</div>' +
-      '<div class="card-preview">' + b.preview + '</div>';
+      '<div class="card-preview" id="preview-' + idx + '">' + b.preview[lang] + '</div>';
 
     card.addEventListener('click', () => {
       if (activeCard) activeCard.classList.remove('active');
       card.classList.add('active');
       activeCard = card;
+      activeBriefIdx = idx;
 
-      body.innerHTML = renderMd(b.md);
+      bodyEl.innerHTML = renderMd(b.md[lang]);
       wrapper.classList.add('visible');
       wrapper.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
@@ -484,11 +638,39 @@ _Source: sources/PG/q3-2026-call.md (Q3 FY2026)_
     gallery.appendChild(card);
   });
 
+  // ─── Language toggle ───────────────────────────────────────────────────────
+
+  function setLang(newLang) {
+    if (lang === newLang) return;
+    lang = newLang;
+
+    document.getElementById('btn-th').classList.toggle('active', lang === 'th');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+    subtitleEl.textContent = ui[lang].subtitle;
+    closeBtn.textContent = ui[lang].close;
+
+    briefs.forEach((b, idx) => {
+      document.getElementById('preview-' + idx).textContent = b.preview[lang];
+    });
+
+    if (activeBriefIdx !== null) {
+      bodyEl.innerHTML = renderMd(briefs[activeBriefIdx].md[lang]);
+    }
+  }
+
+  // ─── Close button ──────────────────────────────────────────────────────────
+
   closeBtn.addEventListener('click', () => {
     wrapper.classList.remove('visible');
     if (activeCard) { activeCard.classList.remove('active'); activeCard = null; }
+    activeBriefIdx = null;
     gallery.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
+
+  // ─── Init ──────────────────────────────────────────────────────────────────
+
+  setLang('th');
 </script>
 </body>
 </html>
